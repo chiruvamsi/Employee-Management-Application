@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="container">
+    <header>
+        <div>
+            <p class="eyebrow">PEOPLE OPERATIONS</p>
+            <h1>Employee Management</h1>
+            <p class="subtitle">Manage your team in one place.</p>
+        </div>
+        <span class="status"><span class="dot"></span> Application UI</span>
+    </header>
+
+    <section class="panel">
+        <h2 id="formTitle">Add an employee</h2>
+        <form id="employeeForm">
+            <input type="hidden" id="employeeId">
+            <label>Name<input id="name" maxlength="100" required placeholder="e.g. Priya Sharma"></label>
+            <label>Email<input id="email" type="email" maxlength="150" required placeholder="e.g. priya@example.com"></label>
+            <label>Department<input id="department" maxlength="100" required placeholder="e.g. Engineering"></label>
+            <div class="actions">
+                <button type="submit" id="saveButton">Add employee</button>
+                <button type="button" class="secondary hidden" id="cancelButton">Cancel edit</button>
+            </div>
+        </form>
+        <p id="message" role="status"></p>
+    </section>
+
+    <section class="panel">
+        <div class="list-heading">
+            <div><h2>Team members</h2><p class="subtitle">Employee records stored in PostgreSQL</p></div>
+            <button class="secondary" id="refreshButton" type="button">Refresh</button>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Department</th><th>Actions</th></tr></thead>
+                <tbody id="employeeList"><tr><td colspan="5">Loading employees...</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
